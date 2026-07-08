@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>All in One Calculator By Shubh Singh</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+display:flex;
+background:linear-gradient(135deg,#0f172a,#2563eb,#9333ea);
+background-size:400% 400%;
+animation:bgmove 10s ease infinite;
+color:white;
+min-height:100vh;
+overflow-x:hidden;
+}
+
+@keyframes bgmove{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+.sidebar{
+width:240px;
+background:rgba(17,24,39,0.95);
+padding:20px;
+display:flex;
+flex-direction:column;
+gap:15px;
+position:fixed;
+height:100%;
+overflow-y:auto;
+}
+
+.sidebar button{
+padding:15px;
+background:linear-gradient(135deg,#3b82f6,#8b5cf6);
+border:none;
+border-radius:15px;
+color:white;
+font-size:16px;
+cursor:pointer;
+font-weight:bold;
+transition:0.3s;
+}
+
+.sidebar button:hover{
+transform:scale(1.05);
+}
+
+.main-content{
+margin-left:260px;
+width:100%;
+padding:20px;
+}
+
+.header{
+text-align:center;
+margin-bottom:25px;
+}
+
+.header h1{
+font-size:38px;
+background:linear-gradient(to right,#ffffff,#facc15);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.section{
+display:none;
+background:rgba(17,24,39,0.92);
+padding:25px;
+border-radius:25px;
+margin-bottom:20px;
+box-shadow:0 10px 40px rgba(0,0,0,0.4);
+}
+
+.active{
+display:block;
+}
+
+input,select{
+width:100%;
+padding:14px;
+margin:10px 0;
+border:none;
+border-radius:12px;
+font-size:16px;
+background:white;
+color:black;
+}
+
+button{
+padding:13px;
+border:none;
+border-radius:12px;
+background:linear-gradient(135deg,#22c55e,#16a34a);
+color:white;
+font-size:16px;
+cursor:pointer;
+margin-top:10px;
+font-weight:bold;
+}
+
+.result{
+margin-top:15px;
+font-size:18px;
+color:#facc15;
+font-weight:bold;
+}
+
+.calc-grid{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:10px;
+margin-top:15px;
+}
+
+.calc-grid button{
+height:68px;
+font-size:18px;
+background:linear-gradient(135deg,#2563eb,#9333ea);
+}
+
+#display{
+height:85px;
+font-size:30px;
+text-align:right;
+background:#0f172a;
+color:white;
+}
+
+.equal-btn{
+grid-column:span 2;
+background:linear-gradient(135deg,#22c55e,#15803d)!important;
+font-size:32px!important;
+height:80px!important;
+}
+
+.medium-btn{
+height:68px!important;
+font-size:20px!important;
+background:linear-gradient(135deg,#ef4444,#dc2626)!important;
+}
+
+.footer{
+text-align:center;
+padding:20px;
+font-size:16px;
+color:white;
+}
+
+@media(max-width:900px){
+
+body{
+flex-direction:column;
+}
+
+.sidebar{
+position:relative;
+width:100%;
+height:auto;
+flex-direction:row;
+overflow-x:auto;
+}
+
+.main-content{
+margin-left:0;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+
+<button onclick="showTab('scientific')">Scientific</button>
+
+<button onclick="showTab('student')">Student</button>
+
+<button onclick="showTab('finance')">Finance</button>
+
+<button onclick="showTab('health')">Health</button>
+
+<button onclick="showTab('converter')">Converter</button>
+
+<button onclick="showTab('theme')">Themes</button>
+
+</div>
+
+<div class="main-content">
+
+<div class="header">
+<h1>All in One Calculator</h1>
+</div>
+
+<!-- SCIENTIFIC -->
+
+<div id="scientific" class="section active">
+
+<h2>Scientific Calculator</h2>
+
+<input type="text" id="display" disabled>
+
+<div class="calc-grid">
+
+<button onclick="allClear()" class="medium-btn">AC</button>
+
+<button onclick="del()" class="medium-btn">DEL</button>
+
+<button onclick="append('%')">%</button>
+
+<button onclick="append('/')">÷</button>
+
+<button onclick="append('7')">7</button>
+
+<button onclick="append('8')">8</button>
+
+<button onclick="append('9')">9</button>
+
+<button onclick="append('*')">×</button>
+
+<button onclick="append('4')">4</button>
+
+<button onclick="append('5')">5</button>
+
+<button onclick="append('6')">6</button>
+
+<button onclick="append('-')">−</button>
+
+<button onclick="append('1')">1</button>
+
+<button onclick="append('2')">2</button>
+
+<button onclick="append('3')">3</button>
+
+<button onclick="append('+')">+</button>
+
+<button onclick="append('0')">0</button>
+
+<button onclick="append('.')">.</button>
+
+<button onclick="calculate()" class="equal-btn">=</button>
+
+<button onclick="calculateLog()">log</button>
+
+<button onclick="calculateSin()">sin</button>
+
+<button onclick="calculateCos()">cos</button>
+
+<button onclick="calculateTan()">tan</button>
+
+<button onclick="append('Math.PI')">π</button>
+
+<button onclick="toggleAdvanced()">ADV</button>
+
+<div id="advancedScientific" style="display:none;grid-column:span 4;" class="calc-grid">
+
+<button onclick="calculateAsin()">sin⁻¹</button>
+
+<button onclick="calculateAcos()">cos⁻¹</button>
+
+<button onclick="calculateAtan()">tan⁻¹</button>
+
+<button onclick="calculateSqrt()">√</button>
+
+<button onclick="calculateSquare()">x²</button>
+
+<button onclick="calculateCube()">x³</button>
+
+<button onclick="calculateLn()">ln</button>
+
+<button onclick="calculateExp()">eˣ</button>
+
+<button onclick="append('(')">(</button>
+
+<button onclick="append(')')">)</button>
+
+<button onclick="append('**')">xʸ</button>
+
+<button onclick="append('Math.E')">e</button>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- STUDENT -->
+
+<div id="student" class="section">
+
+<h2>Percentage Calculator</h2>
+
+<input type="number" id="obtained" placeholder="Obtained Marks">
+
+<input type="number" id="total" placeholder="Total Marks">
+
+<button onclick="percentageCalc()">Calculate Percentage</button>
+
+<div id="percentageResult" class="result"></div>
+
+<h2 style="margin-top:25px;">Advanced CGPA Calculator</h2>
+
+<select id="sub1">
+<option value="10">10 - A+</option>
+<option value="9.2">9.2 - A+</option>
+<option value="8">8 - B+</option>
+<option value="7.5">7.5 - B+</option>
+<option value="6.5">6.5 - C+</option>
+<option value="4">4 - Pass</option>
+<option value="3">3 - Low Pass</option>
+<option value="2">2 - Fail</option>
+</select>
+
+<select id="sub2">
+<option value="10">10 - A+</option>
+<option value="9.2">9.2 - A+</option>
+<option value="8">8 - B+</option>
+<option value="7.5">7.5 - B+</option>
+<option value="6.5">6.5 - C+</option>
+<option value="4">4 - Pass</option>
+<option value="3">3 - Low Pass</option>
+<option value="2">2 - Fail</option>
+</select>
+
+<select id="sub3">
+<option value="10">10 - A+</option>
+<option value="9.2">9.2 - A+</option>
+<option value="8">8 - B+</option>
+<option value="7.5">7.5 - B+</option>
+<option value="6.5">6.5 - C+</option>
+<option value="4">4 - Pass</option>
+<option value="3">3 - Low Pass</option>
+<option value="2">2 - Fail</option>
+</select>
+
+<select id="sub4">
+<option value="10">10 - A+</option>
+<option value="9.2">9.2 - A+</option>
+<option value="8">8 - B+</option>
+<option value="7.5">7.5 - B+</option>
+<option value="6.5">6.5 - C+</option>
+<option value="4">4 - Pass</option>
+<option value="3">3 - Low Pass</option>
+<option value="2">2 - Fail</option>
+</select>
+
+<select id="sub5">
+<option value="10">10 - A+</option>
+<option value="9.2">9.2 - A+</option>
+<option value="8">8 - B+</option>
+<option value="7.5">7.5 - B+</option>
+<option value="6.5">6.5 - C+</option>
+<option value="4">4 - Pass</option>
+<option value="3">3 - Low Pass</option>
+<option value="2">2 - Fail</option>
+</select>
+
+<select id="sub6">
+<option value="10">10 - A+</option>
+<option value="9.2">9.2 - A+</option>
+<option value="8">8 - B+</option>
+<option value="7.5">7.5 - B+</option>
+<option value="6.5">6.5 - C+</option>
+<option value="4">4 - Pass</option>
+<option value="3">3 - Low Pass</option>
+<option value="2">2 - Fail</option>
+</select>
+
+<button onclick="advancedCGPA()">Calculate CGPA</button>
+
+<div id="advancedCGPAResult" class="result"></div>
+
+<div id="cgpaPerformance" class="result"></div>
+
+<div id="cgpaGrade" class="result"></div>
+
+</div>
+
+<!-- FINANCE -->
+
+<div id="finance" class="section">
+
+<h2>Finance Tools</h2>
+
+<input type="number" id="loan" placeholder="Loan Amount">
+
+<input type="number" id="rate" placeholder="Interest Rate">
+
+<input type="number" id="months" placeholder="Months">
+
+<button onclick="emiCalc()">Calculate EMI</button>
+
+<div id="emiResult" class="result"></div>
+
+<input type="number" id="salary" placeholder="Monthly Salary">
+
+<input type="number" id="expenses" placeholder="Monthly Expenses">
+
+<button onclick="savingsCalc()">Monthly Savings</button>
+
+<div id="savingsResult" class="result"></div>
+
+</div>
+
+<!-- HEALTH -->
+
+<div id="health" class="section">
+
+<h2>BMI Calculator</h2>
+
+<input type="number" id="weight" placeholder="Weight in KG">
+
+<input type="number" id="height" placeholder="Height in Meters">
+
+<button onclick="bmiCalc()">Calculate BMI</button>
+
+<div id="bmiResult" class="result"></div>
+
+<div id="bmiReport" class="result"></div>
+
+</div>
+
+<!-- CONVERTER -->
+
+<div id="converter" class="section">
+
+<h2>Universal Converter</h2>
+
+<input type="number" id="convertValue" placeholder="Enter Value">
+
+<select id="convertType">
+
+<option value="km-m">Kilometer to Meter</option>
+
+<option value="m-km">Meter to Kilometer</option>
+
+<option value="kg-g">Kilogram to Gram</option>
+
+<option value="g-kg">Gram to Kilogram</option>
+
+<option value="c-f">Celsius to Fahrenheit</option>
+
+<option value="f-c">Fahrenheit to Celsius</option>
+
+</select>
+
+<button onclick="universalConvert()">Convert</button>
+
+<div id="convertResult" class="result"></div>
+
+</div>
+
+<!-- THEME -->
+
+<div id="theme" class="section">
+
+<h2>Themes</h2>
+
+<button onclick="themeDark()">Dark Theme</button>
+
+<button onclick="themeLight()">Light Theme</button>
+
+</div>
+
+<footer class="footer">
+
+Made by Shubh Singh • Class 10th
+
+</footer>
+
+</div>
+
+<script>
+
+function showTab(tabId){
+
+let sections=document.querySelectorAll('.section');
+
+sections.forEach(section=>section.classList.remove('active'));
+
+document.getElementById(tabId).classList.add('active');
+
+}
+
+let display=document.getElementById('display');
+
+function append(value){
+display.value+=value;
+}
+
+function allClear(){
+display.value='';
+}
+
+function del(){
+display.value=display.value.slice(0,-1);
+}
+
+function calculate(){
+try{
+display.value=eval(display.value);
+}catch{
+display.value='Error';
+}
+}
+
+function calculateLog(){
+display.value=Math.log10(eval(display.value));
+}
+
+function calculateSin(){
+display.value=Math.sin(eval(display.value)*Math.PI/180);
+}
+
+function calculateCos(){
+display.value=Math.cos(eval(display.value)*Math.PI/180);
+}
+
+function calculateTan(){
+display.value=Math.tan(eval(display.value)*Math.PI/180);
+}
+
+function calculateAsin(){
+display.value=Math.asin(eval(display.value))*180/Math.PI;
+}
+
+function calculateAcos(){
+display.value=Math.acos(eval(display.value))*180/Math.PI;
+}
+
+function calculateAtan(){
+display.value=Math.atan(eval(display.value))*180/Math.PI;
+}
+
+function calculateSqrt(){
+display.value=Math.sqrt(eval(display.value));
+}
+
+function calculateSquare(){
+display.value=Math.pow(eval(display.value),2);
+}
+
+function calculateCube(){
+display.value=Math.pow(eval(display.value),3);
+}
+
+function calculateLn(){
+display.value=Math.log(eval(display.value));
+}
+
+function calculateExp(){
+display.value=Math.exp(eval(display.value));
+}
+
+function toggleAdvanced(){
+
+let adv=document.getElementById('advancedScientific');
+
+if(adv.style.display==='none'){
+adv.style.display='grid';
+}else{
+adv.style.display='none';
+}
+
+}
+
+function percentageCalc(){
+
+let obtained=document.getElementById('obtained').value;
+
+let total=document.getElementById('total').value;
+
+let result=(obtained/total)*100;
+
+document.getElementById('percentageResult').innerHTML='Percentage = '+result.toFixed(2)+'%';
+
+}
+
+function advancedCGPA(){
+
+let s1=parseFloat(document.getElementById('sub1').value);
+
+let s2=parseFloat(document.getElementById('sub2').value);
+
+let s3=parseFloat(document.getElementById('sub3').value);
+
+let s4=parseFloat(document.getElementById('sub4').value);
+
+let s5=parseFloat(document.getElementById('sub5').value);
+
+let s6=parseFloat(document.getElementById('sub6').value);
+
+let cgpa=(s1+s2+s3+s4+s5+s6)/6;
+
+let percentage=cgpa*9.5;
+
+document.getElementById('advancedCGPAResult').innerHTML=
+'CGPA = '+cgpa.toFixed(2)+' | Percentage = '+percentage.toFixed(2)+'%';
+
+let performance='';
+
+if(cgpa>=9){
+performance='Excellent Performance';
+}
+else if(cgpa>=8){
+performance='Very Good';
+}
+else if(cgpa>=7){
+performance='Good';
+}
+else if(cgpa>=6){
+performance='Average';
+}
+else{
+performance='Needs Improvement';
+}
+
+document.getElementById('cgpaPerformance').innerHTML=
+'Performance: '+performance;
+
+let grade='';
+
+if(cgpa>=9){
+grade='Grade A+';
+}
+else if(cgpa>=8){
+grade='Grade A';
+}
+else if(cgpa>=7){
+grade='Grade B';
+}
+else if(cgpa>=6){
+grade='Grade C';
+}
+else if(cgpa>=4){
+grade='Pass';
+}
+else{
+grade='Fail';
+}
+
+document.getElementById('cgpaGrade').innerHTML=
+'Final Grade: '+grade;
+
+}
+
+function emiCalc(){
+
+let loan=parseFloat(document.getElementById('loan').value);
+
+let rate=parseFloat(document.getElementById('rate').value)/12/100;
+
+let months=parseFloat(document.getElementById('months').value);
+
+let emi=(loan*rate*Math.pow(1+rate,months))/(Math.pow(1+rate,months)-1);
+
+document.getElementById('emiResult').innerHTML='Monthly EMI = ₹'+emi.toFixed(2);
+
+}
+
+function savingsCalc(){
+
+let salary=document.getElementById('salary').value;
+
+let expenses=document.getElementById('expenses').value;
+
+let result=salary-expenses;
+
+document.getElementById('savingsResult').innerHTML='Monthly Savings = ₹'+result;
+
+}
+
+function bmiCalc(){
+
+let weight=document.getElementById('weight').value;
+
+let height=document.getElementById('height').value;
+
+let bmi=weight/(height*height);
+
+document.getElementById('bmiResult').innerHTML='BMI = '+bmi.toFixed(2);
+
+let report='';
+
+if(bmi<18.5){
+report='Underweight';
+}
+else if(bmi>=18.5 && bmi<24.9){
+report='Normal Weight';
+}
+else if(bmi>=25 && bmi<29.9){
+report='Overweight';
+}
+else{
+report='Obesity';
+}
+
+document.getElementById('bmiReport').innerHTML='BMI Report: '+report;
+
+}
+
+function universalConvert(){
+
+let value=parseFloat(document.getElementById('convertValue').value);
+
+let type=document.getElementById('convertType').value;
+
+let result='';
+
+switch(type){
+
+case 'km-m':
+result=value*1000+' meters';
+break;
+
+case 'm-km':
+result=value/1000+' kilometers';
+break;
+
+case 'kg-g':
+result=value*1000+' grams';
+break;
+
+case 'g-kg':
+result=value/1000+' kilograms';
+break;
+
+case 'c-f':
+result=(value*9/5)+32+' °F';
+break;
+
+case 'f-c':
+result=((value-32)*5/9).toFixed(2)+' °C';
+break;
+
+}
+
+document.getElementById('convertResult').innerHTML='Converted Value = '+result;
+
+}
+
+function themeLight(){
+
+document.body.style.background='#f1f5f9';
+
+document.body.style.color='black';
+
+}
+
+function themeDark(){
+
+document.body.style.background='linear-gradient(135deg,#0f172a,#2563eb,#9333ea)';
+
+document.body.style.color='white';
+
+}
+
+</script>
+
+</body>
+</html>
